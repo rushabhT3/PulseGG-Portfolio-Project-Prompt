@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Barlow+Condensed:wght@400;600;700;800&display=swap');
+
+:root {
+  --bg:        #080c14;
+  --surface:   #0d1520;
+  --border:    #1a2535;
+  --text:      #c8d8f0;
+  --muted:     #4a6080;
+  --accent:    #00e5ff;
+  --accent2:   #ff3d71;
+  --green:     #00e676;
+  --yellow:    #ffd740;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.02em;
+}

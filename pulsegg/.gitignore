@@ -1,0 +1,22 @@
+# Binaries
+bin/
+*.exe
+
+# Environment files (NEVER commit these)
+.env
+.env.*
+!.env.example
+
+# Go
+vendor/
+*.test
+*.out
+
+# Node
+dashboard/node_modules/
+dashboard/.next/
+dashboard/generated/
+
+# OS
+.DS_Store
+Thumbs.db

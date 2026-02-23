@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-pipeline
+  labels:
+    app: ai-pipeline
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ai-pipeline
+  template:
+    metadata:
+      labels:
+        app: ai-pipeline
+    spec:
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: ai-pipeline
+          image: ai-pipeline:latest
+          ports:
+            - containerPort: 8081
+          envFrom:
+            - secretRef:
+                name: pulsegg-secrets
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "256Mi"
+            limits:
+              cpu: "1000m"
+              memory: "512Mi"
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8081
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8081

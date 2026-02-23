@@ -1,0 +1,7 @@
+DROP TABLE IF EXISTS leaderboard;
+DROP TABLE IF EXISTS match_insights;
+DROP TABLE IF EXISTS player_embeddings;
+DROP TABLE IF EXISTS matches;
+DROP TABLE IF EXISTS players;
+DROP EXTENSION IF EXISTS vector;
+DROP EXTENSION IF EXISTS "uuid-ossp";

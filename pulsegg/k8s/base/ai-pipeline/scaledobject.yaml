@@ -1,0 +1,17 @@
+# Requires KEDA installed: https://keda.sh/docs/deploy/
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: ai-pipeline-scaler
+spec:
+  scaleTargetRef:
+    name: ai-pipeline
+  minReplicaCount: 1
+  maxReplicaCount: 20
+  triggers:
+    - type: redis-streams
+      metadata:
+        address: redis:6379
+        stream: match:chess:events
+        consumerGroup: ai-pipeline
+        lagCount: "50"

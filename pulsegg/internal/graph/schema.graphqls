@@ -1,0 +1,83 @@
+scalar Time
+
+type Query {
+  # Get a player by chess.com username
+  player(username: String!): Player
+
+  # Semantic similarity search powered by pgvector
+  searchPlayers(query: String!, limit: Int = 5): [Player!]!
+
+  # Draft Scout: AI recommendation against an opponent
+  draftScout(opponentUsername: String!): DraftRecommendation!
+
+  # Recent matches for a player
+  recentMatches(username: String!, limit: Int = 10): [Match!]!
+}
+
+type Mutation {
+  # Trigger a manual analysis of a player's recent games
+  analyzePlayer(username: String!): AnalysisJob!
+}
+
+type Subscription {
+  # Live updates when a match analysis completes
+  matchAnalysisReady(username: String!): MatchInsight!
+
+  # Live leaderboard updates
+  leaderboardUpdated: [LeaderboardEntry!]!
+}
+
+type Player {
+  id: ID!
+  username:    String!
+  rating:      Int!
+  title:       String
+  country:     String
+  joinedAt:    Time!
+  recentInsights: [MatchInsight!]!
+  similarPlayers(limit: Int = 5): [Player!]!
+}
+
+type Match {
+  id:          ID!
+  whitePlayer: String!
+  blackPlayer: String!
+  result:      String!
+  opening:     String!
+  moves:       Int!
+  playedAt:    Time!
+  insight:     MatchInsight
+}
+
+type MatchInsight {
+  id:              ID!
+  matchId:         ID!
+  strengths:       [String!]!
+  weaknesses:      [String!]!
+  openingMastery:  Float!
+  endgameRating:   Float!
+  aggressionIndex: Float!
+  confidenceScore: Float!
+  generatedAt:     Time!
+}
+
+type DraftRecommendation {
+  opponentUsername:    String!
+  recommendedStrategy: String!
+  keyInsights:         [String!]!
+  predictedWinRate:    Float!
+  basedOnMatches:      Int!
+  confidenceScore:     Float!
+}
+
+type LeaderboardEntry {
+  rank:     Int!
+  username: String!
+  rating:   Int!
+  score:    Float!
+}
+
+type AnalysisJob {
+  id:     ID!
+  status: String!
+}
